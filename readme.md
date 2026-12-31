@@ -4,26 +4,17 @@
 
 <p align="center"><i>VAE-free, vision-only pixel diffusion for fast and faithful one-step image super-resolution.</i></p>
 
-<!-- Update the placeholder badge links below once arXiv / HuggingFace / ModelScope links are live -->
-[![Paper](https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b.svg)](#release-plan)
-[![Code](https://img.shields.io/badge/Code-Coming%20Soon-0D9488.svg)](#release-plan)
-[![Weights](https://img.shields.io/badge/Model%20Weights-Coming%20Soon-FCC624.svg)](#release-plan)
-[![License](https://img.shields.io/badge/License-Non--Commercial-orange.svg)](#license) <br>
-[![VOSR](https://img.shields.io/badge/VOSR-CVPR%202026-6246EA.svg)](https://github.com/cswry/VOSR)
-[![PixRestore](https://img.shields.io/badge/PixRestore-AAAI%202027-0EA5E9.svg)](https://github.com/csslc/PixRestore)
-[![VOVR](https://img.shields.io/badge/VOVR-arXiv%202026-10B981.svg)](https://github.com/PolyU-VCLab/VOVR)
-
 [Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ)<sup>1,2</sup> |
-[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2,&ddagger;</sup> |
+[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2,&dagger;</sup> |
 [Zhengqiang Zhang](https://scholar.google.com/citations?user=UX26wSMAAAAJ&hl=en)<sup>1,2</sup> |
 [Jixin Zhao](https://scholar.google.com/citations?user=0Z89rfUAAAAJ)<sup>1,2</sup> <br>
 [Yujing Sun](https://scholar.google.com/citations?user=kj3VUSwAAAAJ&hl=en)<sup>1,2</sup> |
 [Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=zh-CN)<sup>1,2</sup> |
-[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/)<sup>1,2,&dagger;</sup>
+[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/)<sup>1,2,&#x2709;</sup>
 
 <sup>1</sup>The Hong Kong Polytechnic University, <sup>2</sup>OPPO Research Institute
 
-<sup>&ddagger;</sup> Project lead. &nbsp; <sup>&dagger;</sup> Corresponding author.
+<sup>&dagger;</sup> Project lead. &nbsp; <sup>&#x2709;</sup> Corresponding author.
 
 </div>
 
