@@ -10,16 +10,17 @@
 [![Paper](https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b.svg)](#release-plan)
 [![Code](https://img.shields.io/badge/Code-Coming%20Soon-0D9488.svg)](#release-plan)
 [![Weights](https://img.shields.io/badge/Model%20Weights-Coming%20Soon-FCC624.svg)](#release-plan)
+[![License](https://img.shields.io/badge/License-Non--Commercial-orange.svg)](#license)
 [![VOSR](https://img.shields.io/badge/VOSR-CVPR%202026-6246EA.svg)](https://github.com/cswry/VOSR)
 [![PixRestore](https://img.shields.io/badge/PixRestore-AAAI%202027-0EA5E9.svg)](https://github.com/csslc/PixRestore)
 
 [Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ) <sup>1,2</sup>|
 [Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN) <sup>1,2</sup>|
 [Zhengqiang Zhang](https://scholar.google.com/citations?user=UX26wSMAAAAJ&hl=en) <sup>1,2</sup>|
-[Jixin Zhao](https://scholar.google.com/citations?user=0Z89rfUAAAAJ) <br>
+[Jixin Zhao](https://scholar.google.com/citations?user=0Z89rfUAAAAJ) <sup>1,2</sup> <br>
 [Yujing Sun](https://scholar.google.com/citations?user=kj3VUSwAAAAJ&hl=en) <sup>1,2</sup>|
 [Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=zh-CN) <sup>1,2</sup>|
-[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/) <sup>1,2</sup><sup>&dagger;</sup>
+[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/) <sup>1,2,&dagger;</sup>
 
 <sup>1</sup>The Hong Kong Polytechnic University, <sup>2</sup>OPPO Research Institute
 
@@ -62,6 +63,7 @@ We are actively organizing the codebase and checkpoints for public release:
 - [ ] Pretrained weights
 - [ ] Inference code
 - [ ] Training code
+
 ---
 
 <a id="overview"></a>
@@ -222,13 +224,14 @@ This project builds upon [VOSR](https://github.com/cswry/VOSR), [PixRestore](htt
 <a id="contact"></a>
 ## &#x1F4EE; Contact
 
-If you have any questions or suggestions, please feel free to contact:
 - Lingchen Sun: `ling-chen.sun@connect.polyu.hk`
+- Rongyuan Wu: `rong-yuan.wu@connect.polyu.hk`
 - Lei Zhang: `cslzhang@comp.polyu.edu.hk`
 
+<a id="license"></a>
 ## &#x2696;&#xFE0F; License
 
-This project will be released under the Apache License 2.0 unless otherwise noted.
+This project (including the upcoming code and pretrained models) will be released for **academic research and non-commercial use only**. For commercial licensing inquiries, please contact `cslzhang@comp.polyu.edu.hk`.
 
 <details>
 <summary>Statistics</summary>
@@ -236,16 +239,3 @@ This project will be released under the Apache License 2.0 unless otherwise note
 ![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolyU-VCLab/PixVOSR)
 </details>
 <a id="contact"></a>
-## &#x1F4EE; Contact
-
-If you have any questions or suggestions, please feel free to contact `ling-chen.sun@connect.polyu.hk`.
-
-## &#x2696;&#xFE0F; License
-
-This project will be released under the Apache License 2.0 unless otherwise noted.
-
-<details>
-<summary>Statistics</summary>
-
-![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolyU-VCLab/PixVOSR)
-</details>
