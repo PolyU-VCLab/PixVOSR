@@ -45,7 +45,7 @@
 
 - [&#x1F4F0; News](#news)
 - [&#x1F5D3;&#xFE0F; Release Plan](#release-plan)
-- [&#x1F31F; Overview &amp; Highlights](#overview)
+- [&#x1F31F; Overview](#overview)
 - [&#x1F4CA; Quantitative Results &amp; User Study](#results)
 - [&#x1F5BC;&#xFE0F; Visual Comparisons](#visual-comparisons)
 - [&#x1F517; Related Works](#related-works)
