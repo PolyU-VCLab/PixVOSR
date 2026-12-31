@@ -245,7 +245,7 @@ This project builds upon [VOSR](https://github.com/cswry/VOSR), [PixRestore](htt
 <a id="license"></a>
 ## &#x2696;&#xFE0F; License
 
-This project (including the upcoming code and pretrained models) will be released for **academic research and non-commercial use only**. For commercial licensing inquiries, please contact `cslzhang@comp.polyu.edu.hk`.
+This project (including the upcoming code and pretrained models) will be released for **academic research and non-commercial use only**. For commercial licensing inquiries, please contact us.
 
 <details>
 <summary>Statistics</summary>
