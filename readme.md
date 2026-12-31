@@ -13,15 +13,15 @@
 [![VOSR](https://img.shields.io/badge/VOSR-CVPR%202026-6246EA.svg)](https://github.com/cswry/VOSR)
 [![PixRestore](https://img.shields.io/badge/PixRestore-AAAI%202027-0EA5E9.svg)](https://github.com/csslc/PixRestore)
 
-[Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ) |
-[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN) |
-[Zhengqiang Zhang](https://scholar.google.com/citations?user=UX26wSMAAAAJ&hl=en) |
+[Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ) <sup>1,2</sup>|
+[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN) <sup>1,2</sup>|
+[Zhengqiang Zhang](https://scholar.google.com/citations?user=UX26wSMAAAAJ&hl=en) <sup>1,2</sup>|
 [Jixin Zhao](https://scholar.google.com/citations?user=0Z89rfUAAAAJ) <br>
-[Yujing Sun](https://scholar.google.com/citations?user=kj3VUSwAAAAJ&hl=en) |
-[Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=zh-CN) |
-[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/)<sup>&dagger;</sup>
+[Yujing Sun](https://scholar.google.com/citations?user=kj3VUSwAAAAJ&hl=en) <sup>1,2</sup>|
+[Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=zh-CN) <sup>1,2</sup>|
+[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang/) <sup>1,2</sup><sup>&dagger;</sup>
 
-The Hong Kong Polytechnic University
+<sup>1</sup>The Hong Kong Polytechnic University, <sup>2</sup>OPPO Research Institute
 
 <sup>&dagger;</sup> Corresponding author.
 
