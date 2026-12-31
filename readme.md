@@ -10,7 +10,7 @@
 [![Paper](https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b.svg)](#release-plan)
 [![Code](https://img.shields.io/badge/Code-Coming%20Soon-0D9488.svg)](#release-plan)
 [![Weights](https://img.shields.io/badge/Model%20Weights-Coming%20Soon-FCC624.svg)](#release-plan)
-[![License](https://img.shields.io/badge/License-Non--Commercial-orange.svg)](#license)
+[![License](https://img.shields.io/badge/License-Non--Commercial-orange.svg)](#license) <br>
 [![VOSR](https://img.shields.io/badge/VOSR-CVPR%202026-6246EA.svg)](https://github.com/cswry/VOSR)
 [![PixRestore](https://img.shields.io/badge/PixRestore-AAAI%202027-0EA5E9.svg)](https://github.com/csslc/PixRestore)
 
