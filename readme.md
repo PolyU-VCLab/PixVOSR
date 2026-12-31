@@ -173,9 +173,9 @@ Click any section below to view qualitative comparisons against representative d
 <summary><strong>Click to expand Small-Face Restoration (Real-World 512&times;512 Scenes)</strong></summary>
 
 <p align="center">
-  <img src="assets/vis_comp_small_faces.jpg" alt="Qualitative comparison on small faces in real-world 512x512 scenes" width="100%">
+  <img src="assets/vis_comp_small_faces.png" alt="Qualitative comparison on small faces in real-world 512x512 scenes" width="100%">
 </p>
-<p align="center"><em> small faces in full 512&times;512 real-world scenes under identical whole-image inference. Specialized face models break down on full scenes and T2I baselines hallucinate facial features, whereas PixVOSR restores sharp, natural small faces in a single pass.</em></p>
+<p align="center"><em> Small faces in full 512&times;512 real-world scenes under identical whole-image inference. Specialized face models break down on full scenes and T2I baselines hallucinate facial features, whereas PixVOSR restores sharp, natural small faces in a single pass.</em></p>
 </details>
 
 ---
