@@ -184,7 +184,7 @@ Click any section below to view qualitative comparisons against representative d
 ## &#x1F517; Related Works from Our Group
 
 - [**VOSR** (CVPR 2026)](https://github.com/cswry/VOSR): *VOSR: A Vision-Only Generative Model for Image Super-Resolution* — our conference foundation introducing vision-only generative SR without pretrained T2I backbones.
-- [**PixRestore** (AAAI 2027)](https://github.com/csslc/PixRestore): *PixRestore: Unified Image Restoration via Pixel Diffusion Transformer* — VAE-free pixel-space diffusion transformer for unified multi-task image restoration.
+- [**PixRestore** (AAAI 2027)](https://github.com/csslc/PixRestore): *PixRestore: Unified Image Restoration via Pixel Diffusion Transformer* — VAE-free pixel-space diffusion transformer for unified image restoration.
 - [**VOVR** (arXiv 2026)](https://github.com/PolyU-VCLab/VOVR): *VOVR: Effective Vision-Only Video Restoration* — native vision-only generative video restoration trained from scratch on visual and motion cues without pretrained T2I/T2V backbones.
 
 ---
