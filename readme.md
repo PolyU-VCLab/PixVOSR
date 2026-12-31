@@ -30,7 +30,7 @@
 <p align="center">
   <img src="assets/comparison_figure.png" alt="PixVOSR performance, efficiency, and training cost comparison" width="100%">
 </p>
-<p align="center"><em>Comparison of PixVOSR with representative diffusion-based SR methods in restoration quality on RealSR (left), inference latency and model size at 512&times;512 on an A800 GPU in BF16 (middle), and total training pixel budget (right).</em></p>
+<p align="center"><em><strong>PixVOSR achieves state-of-the-art restoration quality with the fastest inference and far lower training cost:</strong> it reaches the best LPIPS&ndash;MUSIQ balance on RealSR (left), runs in just <strong>69.45 ms</strong> at 512&times;512 on an A800 GPU in BF16 &mdash; faster than all latent baselines (middle), and trains from scratch with <strong>2.8&times;&ndash;3.4&times; fewer pixels</strong> than T2I-based SR methods (right).</em></p>
 
 > :star: **Stay tuned!** Code and pretrained models are currently being prepared for release. If you find **PixVOSR** interesting or useful, please consider starring and watching this repository for upcoming updates.
 
