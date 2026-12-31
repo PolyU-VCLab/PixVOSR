@@ -59,8 +59,8 @@
 We are actively organizing the codebase and checkpoints for public release:
 
 - [x] Project homepage, technical overview, and visual comparisons
-- [ ] Paper preprint (arXiv)
-- [ ] Pretrained weights (`PixVOSR` 1.4B one-step &amp; multi-step models)
+- [ ] Paper preprint (arXiv)·
+- [ ] Pretrained weights (`PixVOSR` 1.4B one-step model)
 - [ ] Inference code (single-GPU &amp; high-resolution tiled inference)
 - [ ] Training code (multi-step flow matching pretraining &amp; teacher-free one-step adversarial fine-tuning)
 
