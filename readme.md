@@ -58,15 +58,14 @@
 We are actively organizing the codebase and checkpoints for public release:
 
 - [x] Project homepage, technical overview, and visual comparisons
-- [ ] Paper preprint (arXiv)·
-- [ ] Pretrained weights (`PixVOSR` 1.4B one-step model)
-- [ ] Inference code (single-GPU &amp; high-resolution tiled inference)
-- [ ] Training code (multi-step flow matching pretraining &amp; teacher-free one-step adversarial fine-tuning)
-
+- [ ] Paper preprint
+- [ ] Pretrained weights
+- [ ] Inference code
+- [ ] Training code
 ---
 
 <a id="overview"></a>
-## &#x1F31F; Overview &amp; Highlights
+## &#x1F31F; Overview
 
 <p align="center">
   <img src="assets/overview.png" alt="Overview of the PixVOSR framework" width="100%">
@@ -97,12 +96,12 @@ Across all five general SR benchmarks (**LSDIR**, **DIV2K-Val**, **RealSR**, **D
 </p>
 </details>
 
-### Zero-Shot Text &amp; Face Restoration
+### Text &amp; Face Restoration
 
 Without any text-specific or face-specific fine-tuning, losses, or auxiliary priors, pixel-space modeling naturally preserves tiny character strokes and fine facial contours. PixVOSR achieves the lowest character error rate on both **SA-Text-test (56.05%)** and **Real-Text (29.81%)**, outperforming specialized text SR models by at least **9.76** and **13.29** percentage points, and ranks top-two among general SR models across all six metrics on **WebPhoto-Test** and **CelebA-Test**.
 
 <details>
-<summary><strong>Click to expand Table X (Zero-Shot Text Restoration on SA-Text-test and Real-Text)</strong></summary>
+<summary><strong>Click to expand Table X (Text Restoration on SA-Text-test and Real-Text)</strong></summary>
 
 <p align="center">
   <img src="assets/table_text_sr.png" alt="Table X: Zero-shot text restoration on SA-Text-test and Real-Text" width="68%">
@@ -110,7 +109,7 @@ Without any text-specific or face-specific fine-tuning, losses, or auxiliary pri
 </details>
 
 <details>
-<summary><strong>Click to expand Table XI (Zero-Shot Face Restoration on WebPhoto-Test and CelebA-Test)</strong></summary>
+<summary><strong>Click to expand Table XI (Face Restoration on WebPhoto-Test and CelebA-Test)</strong></summary>
 
 <p align="center">
   <img src="assets/table_face_sr.png" alt="Table XI: Zero-shot face restoration on WebPhoto-Test and CelebA-Test" width="68%">
@@ -119,41 +118,59 @@ Without any text-specific or face-specific fine-tuning, losses, or auxiliary pri
 
 ### Blind Human User Study
 
+Across 24 real-world test images (RealSR, ScreenSR, Real-Text, WebPhoto-Test, and LFW-Test) evaluated by 20 participants (480 blind votes total), **PixVOSR** is preferred in **57.50%** of cases, more than doubling the runner-up PiSA-SR (23.75%).
+
+<details>
+<summary><strong>Click to expand Blind Human User Study Results</strong></summary>
+
 <p align="center">
   <img src="assets/user_study.png" alt="Blind user study results" width="68%">
 </p>
-<p align="center"><em>Blind user study across 24 real-world test images (RealSR, ScreenSR, Real-Text, WebPhoto-Test, LFW-Test) evaluated by 20 participants (480 votes total). PixVOSR is preferred in <strong>57.50%</strong> of cases (95% CI 45.8% to 67.9%), more than doubling the runner-up PiSA-SR (23.75%).</em></p>
+<p align="center"><em>Blind user study across 24 real-world test images (RealSR, ScreenSR, Real-Text, WebPhoto-Test, LFW-Test) evaluated by 20 participants (480 votes total). PixVOSR is preferred in <strong>57.50%</strong> of cases, more than doubling the runner-up PiSA-SR (23.75%).</em></p>
+</details>
 
 ---
 
 <a id="visual-comparisons"></a>
 ## &#x1F5BC;&#xFE0F; Visual Comparisons
 
-### Natural Scenes &amp; Fine Structures
+Click any section below to view qualitative comparisons against representative diffusion SR and task-specific restoration methods.
+
+<details>
+<summary><strong>Click to expand Natural Scenes &amp; Fine Structures (Fine Patterns, Flowers, Buildings)</strong></summary>
 
 <p align="center">
   <img src="assets/vis_comp_general.jpg" alt="Qualitative comparison on fine patterns, flowers and stems, and building structures" width="100%">
 </p>
 <p align="center"><em>Qualitative comparison on (a) fine woven patterns, (b) flowers and stems, and (c) building structures. PixVOSR recovers crisp, high-frequency textures while staying faithful to the input layout.</em></p>
+</details>
 
-### Zero-Shot Scene Text Restoration
+<details>
+<summary><strong>Click to expand Scene Text Restoration (SA-Text-test &amp; Real-Text)</strong></summary>
 
 <p align="center">
   <img src="assets/vis_comp_text.jpg" alt="Qualitative comparison on SA-Text-test and Real-Text" width="100%">
 </p>
-<p align="center"><em>Zero-shot text restoration on (a) SA-Text-test and (b) Real-Text. By modeling RGB pixels directly without VAE downsampling, PixVOSR preserves sharp, legible character strokes where latent SR and specialized text models deform letters.</em></p>
+<p align="center"><em>Text restoration on (a) SA-Text-test and (b) Real-Text. By modeling RGB pixels directly without VAE downsampling, PixVOSR preserves sharp, legible character strokes where latent SR and specialized text models deform letters.</em></p>
+</details>
 
-### Zero-Shot Face &amp; Unaligned Small-Face Restoration
+<details>
+<summary><strong>Click to expand Face Restoration (WebPhoto-Test)</strong></summary>
 
 <p align="center">
   <img src="assets/vis_comp_face.jpg" alt="Qualitative comparison on WebPhoto-Test face restoration" width="100%">
 </p>
 <p align="center"><em>Qualitative comparison on WebPhoto-Test. PixVOSR reconstructs clean eye contours and fine hair without face-specific losses or alignment.</em></p>
+</details>
+
+<details>
+<summary><strong>Click to expand Unaligned Small-Face Restoration (Real-World 512&times;512 Scenes)</strong></summary>
 
 <p align="center">
   <img src="assets/vis_comp_small_faces.jpg" alt="Qualitative comparison on unaligned small faces in real-world 512x512 scenes" width="100%">
 </p>
 <p align="center"><em>Unaligned small faces in full 512&times;512 real-world scenes under identical whole-image inference. Specialized face models break down on unaligned full scenes and T2I baselines hallucinate facial features, whereas PixVOSR restores sharp, natural small faces in a single pass.</em></p>
+</details>
 
 ---
 
@@ -168,7 +185,7 @@ Without any text-specific or face-specific fine-tuning, losses, or auxiliary pri
 <a id="citation"></a>
 ## &#x1F4DA; Citation
 
-If you find PixVOSR or VOSR helpful for your research, please consider citing:
+If you find PixVOSR, VOSR, or PixRestore helpful for your research, please consider citing:
 
 ```bibtex
 % Placeholder BibTeX — will be updated with arXiv / journal publication details upon release.
@@ -189,9 +206,18 @@ If you find PixVOSR or VOSR helpful for your research, please consider citing:
 }
 ```
 
+```bibtex
+@inproceedings{sun2027pixrestore,
+  title     = {PixRestore: Unified Image Restoration via Pixel Diffusion Transformer},
+  author    = {Sun, Lingchen and Wu, Rongyuan and Kong, Xiangtao and Zhao, Jixin and Yi, Qiaosi and Sun, Yujing and Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}
+```
+
 ## &#x1F64F; Acknowledgements
 
-This project builds upon [VOSR](https://github.com/cswry/VOSR), [LightningDiT](https://github.com/hustvl/LightningDiT), [JiT](https://github.com/LTH14/JiT), [DINOv2](https://github.com/facebookresearch/dinov2), [DINOv3](https://github.com/facebookresearch/dinov3), and [OMGSR](https://github.com/wuer5/OMGSR). We sincerely thank the authors for their open-source contributions.
+This project builds upon [VOSR](https://github.com/cswry/VOSR), [PixRestore](https://github.com/csslc/PixRestore), [LightningDiT](https://github.com/hustvl/LightningDiT), [JiT](https://github.com/LTH14/JiT), [DINOv2](https://github.com/facebookresearch/dinov2), [DINOv3](https://github.com/facebookresearch/dinov3), and [OMGSR](https://github.com/wuer5/OMGSR). We sincerely thank the authors for their open-source contributions.
 
 <a id="contact"></a>
 ## &#x1F4EE; Contact
@@ -199,6 +225,20 @@ This project builds upon [VOSR](https://github.com/cswry/VOSR), [LightningDiT](h
 If you have any questions or suggestions, please feel free to contact:
 - Lingchen Sun: `ling-chen.sun@connect.polyu.hk`
 - Lei Zhang: `cslzhang@comp.polyu.edu.hk`
+
+## &#x2696;&#xFE0F; License
+
+This project will be released under the Apache License 2.0 unless otherwise noted.
+
+<details>
+<summary>Statistics</summary>
+
+![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolyU-VCLab/PixVOSR)
+</details>
+<a id="contact"></a>
+## &#x1F4EE; Contact
+
+If you have any questions or suggestions, please feel free to contact `ling-chen.sun@connect.polyu.hk`.
 
 ## &#x2696;&#xFE0F; License
 
