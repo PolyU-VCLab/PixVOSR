@@ -28,9 +28,9 @@
 </div>
 
 <p align="center">
-  <img src="assets/teaser_comparison.jpg" alt="PixVOSR visual teaser on scene text, unaligned small faces, and building structures" width="100%">
+  <img src="assets/teaser_comparison.jpg" alt="PixVOSR visual teaser on scene text, small faces, and building structures" width="100%">
 </p>
-<p align="center"><em><strong>Direct pixel-space diffusion preserves fine structures where latent SR fails.</strong> Across scene text, unaligned small faces, and building structures, PixVOSR restores sharp, faithful details in a single step without VAE downsampling distortion or T2I hallucination.</em></p>
+<p align="center"><em><strong>Direct pixel-space diffusion preserves fine structures where latent SR fails.</strong> Across scene text, tiny faces, and building structures, PixVOSR restores sharp, faithful details in a single step without VAE downsampling distortion or T2I hallucination.</em></p>
 
 <p align="center">
   <img src="assets/comparison_figure.png" alt="PixVOSR performance, efficiency, and training cost comparison" width="100%">
@@ -170,12 +170,12 @@ Click any section below to view qualitative comparisons against representative d
 </details>
 
 <details>
-<summary><strong>Click to expand Unaligned Small-Face Restoration (Real-World 512&times;512 Scenes)</strong></summary>
+<summary><strong>Click to expand Small-Face Restoration (Real-World 512&times;512 Scenes)</strong></summary>
 
 <p align="center">
-  <img src="assets/vis_comp_small_faces.jpg" alt="Qualitative comparison on unaligned small faces in real-world 512x512 scenes" width="100%">
+  <img src="assets/vis_comp_small_faces.jpg" alt="Qualitative comparison on small faces in real-world 512x512 scenes" width="100%">
 </p>
-<p align="center"><em>Unaligned small faces in full 512&times;512 real-world scenes under identical whole-image inference. Specialized face models break down on unaligned full scenes and T2I baselines hallucinate facial features, whereas PixVOSR restores sharp, natural small faces in a single pass.</em></p>
+<p align="center"><em> small faces in full 512&times;512 real-world scenes under identical whole-image inference. Specialized face models break down on full scenes and T2I baselines hallucinate facial features, whereas PixVOSR restores sharp, natural small faces in a single pass.</em></p>
 </details>
 
 ---
