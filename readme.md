@@ -28,6 +28,11 @@
 </div>
 
 <p align="center">
+  <img src="assets/teaser_comparison.jpg" alt="PixVOSR visual teaser on scene text, unaligned small faces, and building structures" width="100%">
+</p>
+<p align="center"><em><strong>Direct pixel-space diffusion preserves fine structures where latent SR fails.</strong> Across scene text, unaligned small faces, and building structures, PixVOSR restores sharp, faithful details in a single step without VAE downsampling distortion or T2I hallucination.</em></p>
+
+<p align="center">
   <img src="assets/comparison_figure.png" alt="PixVOSR performance, efficiency, and training cost comparison" width="100%">
 </p>
 <p align="center"><em><strong>PixVOSR delivers superior restoration quality with the fastest inference and much lower training cost.</strong> It achieves the best LPIPS and MUSIQ balance on RealSR (left), runs in just <strong>69.45 ms</strong> at 512&times;512 on an A800 GPU in BF16 (middle), and trains from scratch with <strong>2.8&times; to 3.4&times; fewer pixels</strong> than T2I-based SR methods (right).</em></p>
@@ -234,7 +239,7 @@ This project builds upon [VOSR](https://github.com/cswry/VOSR), [PixRestore](htt
 ## &#x1F4EE; Contact
 
 - Lingchen Sun: `ling-chen.sun@connect.polyu.hk`
-- Rongyuan Wu: `rong-yuan.wu@connect.polyu.hk`
+- Rongyuan Wu: `rong-yuan.wu@connect.polyu.edu.hk`
 - Lei Zhang: `cslzhang@comp.polyu.edu.hk`
 
 <a id="license"></a>
