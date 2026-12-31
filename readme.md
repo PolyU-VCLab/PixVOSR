@@ -1,7 +1,5 @@
 <div align="center">
 
-
-
 # PixVOSR: Vision-Only Pixel Diffusion for Image Super-Resolution
 
 <p align="center"><i>VAE-free, vision-only pixel diffusion for fast and faithful one-step image super-resolution.</i></p>
@@ -13,6 +11,7 @@
 [![License](https://img.shields.io/badge/License-Non--Commercial-orange.svg)](#license) <br>
 [![VOSR](https://img.shields.io/badge/VOSR-CVPR%202026-6246EA.svg)](https://github.com/cswry/VOSR)
 [![PixRestore](https://img.shields.io/badge/PixRestore-AAAI%202027-0EA5E9.svg)](https://github.com/csslc/PixRestore)
+[![VOVR](https://img.shields.io/badge/VOVR-arXiv%202026-10B981.svg)](https://github.com/PolyU-VCLab/VOVR)
 
 [Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ) <sup>1,2</sup>|
 [Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN) <sup>1,2</sup>|
@@ -106,7 +105,7 @@ Without any text-specific or face-specific fine-tuning, losses, or auxiliary pri
 <summary><strong>Click to expand Table X (Text Restoration on SA-Text-test and Real-Text)</strong></summary>
 
 <p align="center">
-  <img src="assets/table_text_sr.png" alt="Table X: Zero-shot text restoration on SA-Text-test and Real-Text" width="68%">
+  <img src="assets/table_text_sr.png" alt="Table X: Text restoration on SA-Text-test and Real-Text" width="68%">
 </p>
 </details>
 
@@ -114,7 +113,7 @@ Without any text-specific or face-specific fine-tuning, losses, or auxiliary pri
 <summary><strong>Click to expand Table XI (Face Restoration on WebPhoto-Test and CelebA-Test)</strong></summary>
 
 <p align="center">
-  <img src="assets/table_face_sr.png" alt="Table XI: Zero-shot face restoration on WebPhoto-Test and CelebA-Test" width="68%">
+  <img src="assets/table_face_sr.png" alt="Table XI: Face restoration on WebPhoto-Test and CelebA-Test" width="68%">
 </p>
 </details>
 
@@ -181,13 +180,14 @@ Click any section below to view qualitative comparisons against representative d
 
 - [**VOSR** (CVPR 2026)](https://github.com/cswry/VOSR): *VOSR: A Vision-Only Generative Model for Image Super-Resolution* — our conference foundation introducing vision-only generative SR without pretrained T2I backbones.
 - [**PixRestore** (AAAI 2027)](https://github.com/csslc/PixRestore): *PixRestore: Unified Image Restoration via Pixel Diffusion Transformer* — VAE-free pixel-space diffusion transformer for unified multi-task image restoration.
+- [**VOVR** (arXiv 2026)](https://github.com/PolyU-VCLab/VOVR): *VOVR: Effective Vision-Only Video Restoration* — native vision-only generative video restoration trained from scratch on visual and motion cues without pretrained T2I/T2V backbones.
 
 ---
 
 <a id="citation"></a>
 ## &#x1F4DA; Citation
 
-If you find PixVOSR, VOSR, or PixRestore helpful for your research, please consider citing:
+If you find PixVOSR, VOSR, PixRestore, or VOVR helpful for your research, please consider citing:
 
 ```bibtex
 % Placeholder BibTeX — will be updated with arXiv / journal publication details upon release.
@@ -217,6 +217,15 @@ If you find PixVOSR, VOSR, or PixRestore helpful for your research, please consi
 }
 ```
 
+```bibtex
+@article{sun2026vovr,
+  title   = {VOVR: Effective Vision-Only Video Restoration},
+  author  = {Sun, Yujing and Wu, Rongyuan and Sun, Lingchen and Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
+  journal = {arXiv preprint arXiv:2612.37737},
+  year    = {2026}
+}
+```
+
 ## &#x1F64F; Acknowledgements
 
 This project builds upon [VOSR](https://github.com/cswry/VOSR), [PixRestore](https://github.com/csslc/PixRestore), [LightningDiT](https://github.com/hustvl/LightningDiT), [JiT](https://github.com/LTH14/JiT), [DINOv2](https://github.com/facebookresearch/dinov2), [DINOv3](https://github.com/facebookresearch/dinov3), and [OMGSR](https://github.com/wuer5/OMGSR). We sincerely thank the authors for their open-source contributions.
@@ -238,4 +247,3 @@ This project (including the upcoming code and pretrained models) will be release
 
 ![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolyU-VCLab/PixVOSR)
 </details>
-<a id="contact"></a>
