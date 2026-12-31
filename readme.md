@@ -30,7 +30,7 @@
 <p align="center">
   <img src="assets/comparison_figure.png" alt="PixVOSR performance, efficiency, and training cost comparison" width="100%">
 </p>
-<p align="center"><em><strong>PixVOSR achieves state-of-the-art restoration quality with the fastest inference and far lower training cost:</strong> it reaches the best LPIPS&ndash;MUSIQ balance on RealSR (left), runs in just <strong>69.45 ms</strong> at 512&times;512 on an A800 GPU in BF16 &mdash; faster than all latent baselines (middle), and trains from scratch with <strong>2.8&times;&ndash;3.4&times; fewer pixels</strong> than T2I-based SR methods (right).</em></p>
+<p align="center"><em><strong>PixVOSR delivers superior restoration quality with the fastest inference and much lower training cost.</strong> It achieves the best LPIPS and MUSIQ balance on RealSR (left), runs in just <strong>69.45 ms</strong> at 512&times;512 on an A800 GPU in BF16 (middle), and trains from scratch with <strong>2.8&times; to 3.4&times; fewer pixels</strong> than T2I-based SR methods (right).</em></p>
 
 > :star: **Stay tuned!** Code and pretrained models are currently being prepared for release. If you find **PixVOSR** interesting or useful, please consider starring and watching this repository for upcoming updates.
 
@@ -41,7 +41,6 @@
 - [&#x1F4F0; News](#news)
 - [&#x1F5D3;&#xFE0F; Release Plan](#release-plan)
 - [&#x1F31F; Overview &amp; Highlights](#overview)
-- [&#x1F52C; Pixel vs. Latent Design Insights](#insights)
 - [&#x1F4CA; Quantitative Results &amp; User Study](#results)
 - [&#x1F5BC;&#xFE0F; Visual Comparisons](#visual-comparisons)
 - [&#x1F517; Related Works](#related-works)
@@ -74,62 +73,56 @@ We are actively organizing the codebase and checkpoints for public release:
 </p>
 <p align="center"><em>Overview of the PixVOSR framework. Instead of VAE latent coding, PixVOSR patchifies LQ and noisy HQ RGB images directly in pixel space, injects frozen vision-encoder semantic features via cross-attention, and predicts the clean HQ RGB image directly.</em></p>
 
-Many diffusion-based image super-resolution (SR) methods adapt pretrained text-to-image (T2I) models in latent space. While our earlier work [VOSR](https://github.com/cswry/VOSR) (CVPR 2026) showed that strong generative SR models can be trained from scratch using purely visual signals without a T2I backbone, it still relies on a variational autoencoder (VAE) that attenuates fine strokes/textures and introduces non-trivial encoding and decoding latency.
-
-**PixVOSR** removes the VAE altogether and formulates generative SR directly in RGB pixel space:
-
-1. **VAE-Free Pixel Diffusion Transformer**: A 1.4B LightningDiT backbone (width 1536, depth 36, patch size `p = 16`) operates directly on non-overlapping RGB pixel patches, eliminating VAE compression artifacts on fine edges, character strokes, and tiny faces while removing all VAE runtime overhead.
-2. **Dual Vision-Only Conditioning (No T2I Backbone, No Text Prompts)**:
-   - **LQ Structural Condition**: The resized LQ RGB image is concatenated with the noisy RGB diffusion state and patchified directly into DiT tokens, preserving exact spatial layout, colors, and fine boundaries.
-   - **Visual Semantic Condition**: A frozen **DINOv2-Large** vision encoder extracts dense spatial semantic tokens from the LQ image and injects them into DiT blocks via cross-attention.
-3. **Clean-Image (*x*<sub>0</sub>) Prediction**: Under linear flow matching with velocity-space supervision, predicting clean RGB images directly outperforms velocity prediction in pixel space by keeping the network focused on structured natural images rather than high-frequency noise.
-4. **Fastest Inference with Top-Two Quality**: At `512×512` resolution (A800, BF16, batch size 1), PixVOSR runs in **69.45 ms** (`4002.04 GFLOPs`, `3.27 GiB` peak memory) — **29.2% faster** than latent VOSR/VOSR2.0 (`98.16 ms`), **16.5% faster** than PiSA-SR (`83.19 ms`), and **44&times;&ndash;123&times; faster** than multi-step T2I methods.
-
 ---
-
 <a id="results"></a>
 ## &#x1F4CA; Quantitative Results &amp; User Study
 
 ### General SR &amp; Inference Efficiency
 
-Across all five general SR benchmarks (**LSDIR**, **DIV2K-Val**, **RealSR**, **DRealSR**, and **ScreenSR**), PixVOSR consistently ranks **top-two** in both fidelity (`PSNR`, `SSIM`, `LPIPS`, `DISTS`, `VHA+`) and perceptual quality (`MANIQA`, `DeQA`, `VQ-R1`), while achieving the lowest latency and FLOPs among all 14 compared methods. Below is a summary on representative real-world benchmarks (**RealSR** &amp; **ScreenSR**) alongside measured runtime (`512×512`, A800, BF16, BS=1):
+Across all five general SR benchmarks (**LSDIR**, **DIV2K-Val**, **RealSR**, **DRealSR**, and **ScreenSR**), PixVOSR consistently ranks **top-two** in both fidelity (`PSNR`, `SSIM`, `LPIPS`, `DISTS`, `VHA+`) and perceptual quality (`MANIQA`, `DeQA`, `VQ-R1`), while achieving the fastest inference speed (**69.45 ms**, `4002.04 GFLOPs` at `512×512` on an A800 GPU in BF16) among all 14 compared methods.
 
-| Method | Steps / CFG | Params (M) | GFLOPs &darr; | Time (ms) &darr; | RealSR PSNR &uarr; | RealSR LPIPS &darr; | RealSR MUSIQ &uarr; | RealSR DeQA &uarr; | ScreenSR LPIPS &darr; | ScreenSR DeQA &uarr; |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| StableSR | 200 / 1 | 1537.16 | 200,337.09 | 8522.30 | 24.35 | 0.2689 | 62.16 | 3.2415 | 0.2305 | 3.6479 |
-| SeeSR | 50 / 5.5 | 2510.76 | 168,874.85 | 3062.72 | 25.30 | 0.2935 | 69.50 | *3.7855* | 0.2220 | *4.1104* |
-| DiT4SR | 40 / 8 | 8381.25 | 444,997.25 | 4820.81 | 23.45 | 0.3189 | 68.13 | 3.4723 | 0.2479 | 3.7563 |
-| OSEDiff | 1 / 1 | 1765.30 | 4,832.27 | 124.47 | 25.15 | 0.2922 | 69.12 | 3.6594 | 0.2303 | 3.7579 |
-| PiSA-SR | 1 / 1 | 1289.95 | *4,480.56* | *83.19* | 25.50 | 0.2672 | 70.15 | 3.6287 | 0.1951 | 3.8672 |
-| TSD-SR | 1 / 1 | 2207.33 | 6,161.27 | 95.93 | 24.88 | 0.2739 | **71.08** | 3.6868 | 0.1951 | 3.9252 |
-| VOSR | 1 / 1 | 1742.91 | 5,731.29 | 98.16 | 24.70 | 0.2801 | 70.38 | 3.4909 | 0.2179 | 3.7206 |
-| VOSR2.0 | 1 / 1 | 1742.91 | 5,731.29 | 98.16 | **27.51** | *0.2241* | 59.81 | 3.1113 | *0.1695* | 3.6670 |
-| **PixVOSR** | **1 / 1** | 1701.56 | **4,002.04** | **69.45** | *26.29* | **0.2204** | *70.48* | **3.9139** | **0.1492** | **4.1995** |
+<details>
+<summary><strong>Click to expand Table VII (General SR across 5 Benchmarks)</strong></summary>
 
-<sub>**Bold** and *italic* indicate the best and second-best results among the listed methods. See the paper for complete results across all 14 baselines and all 5 SR benchmarks.</sub>
+<p align="center">
+  <img src="assets/table_general_sr.png" alt="Table VII: Quantitative comparison across 5 SR benchmarks" width="100%">
+</p>
+</details>
+
+<details>
+<summary><strong>Click to expand Table VIII (Inference Efficiency at 512&times;512 on A800 BF16)</strong></summary>
+
+<p align="center">
+  <img src="assets/table_efficiency.png" alt="Table VIII: Measured inference efficiency at 512x512 on A800 BF16" width="68%">
+</p>
+</details>
 
 ### Zero-Shot Text &amp; Face Restoration
 
-Without any text-specific or face-specific fine-tuning, losses, or auxiliary priors, pixel-space modeling naturally preserves tiny character strokes and fine facial contours:
+Without any text-specific or face-specific fine-tuning, losses, or auxiliary priors, pixel-space modeling naturally preserves tiny character strokes and fine facial contours. PixVOSR achieves the lowest character error rate on both **SA-Text-test (56.05%)** and **Real-Text (29.81%)**, outperforming specialized text SR models by at least **9.76** and **13.29** percentage points, and ranks top-two among general SR models across all six metrics on **WebPhoto-Test** and **CelebA-Test**.
 
-| Category / Method | SA-Text CER &darr; | SA-Text WordAcc &uarr; | Real-Text CER &darr; | Real-Text WordAcc &uarr; | WebPhoto MUSIQ &uarr; | WebPhoto MANIQA &uarr; | CelebA Deg &darr; | CelebA LPIPS &darr; |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Text-specific:* TADiSR | 65.81% | 25.69% | 46.08% | 57.03% | &mdash; | &mdash; | &mdash; | &mdash; |
-| *Text-specific:* TeReDiff | 66.88% | 24.87% | 43.10% | 59.34% | &mdash; | &mdash; | &mdash; | &mdash; |
-| *Face-specific:* OSDFace | &mdash; | &mdash; | &mdash; | &mdash; | 73.94 | 0.6288 | 58.57&deg; | 0.3365 |
-| PiSA-SR *(General SR)* | 69.74% | 23.60% | 48.25% | 57.67% | 73.23 | *0.6553* | 74.86&deg; | 0.5184 |
-| TSD-SR *(General SR)* | 67.13% | 25.79% | 48.26% | 60.26% | *73.99* | 0.6057 | 70.91&deg; | 0.4258 |
-| VOSR2.0 *(General SR)* | *58.34%* | **34.68%** | *32.38%* | *70.44%* | 58.25 | 0.5411 | **66.66&deg;** | *0.3707* |
-| **PixVOSR *(General SR)*** | **56.05%** | *33.83%* | **29.81%** | **71.30%** | **75.14** | **0.6743** | **66.66&deg;** | **0.3657** |
+<details>
+<summary><strong>Click to expand Table X (Zero-Shot Text Restoration on SA-Text-test and Real-Text)</strong></summary>
 
-<sub>**Bold** and *italic* mark the best and second-best results among general SR models shown above. On both SA-Text-test and Real-Text, PixVOSR outperforms specialized text SR models by at least **9.76** and **13.29** percentage points in CER, respectively.</sub>
+<p align="center">
+  <img src="assets/table_text_sr.png" alt="Table X: Zero-shot text restoration on SA-Text-test and Real-Text" width="68%">
+</p>
+</details>
+
+<details>
+<summary><strong>Click to expand Table XI (Zero-Shot Face Restoration on WebPhoto-Test and CelebA-Test)</strong></summary>
+
+<p align="center">
+  <img src="assets/table_face_sr.png" alt="Table XI: Zero-shot face restoration on WebPhoto-Test and CelebA-Test" width="68%">
+</p>
+</details>
 
 ### Blind Human User Study
 
 <p align="center">
   <img src="assets/user_study.png" alt="Blind user study results" width="68%">
 </p>
-<p align="center"><em>Blind user study across 24 real-world test images (RealSR, ScreenSR, Real-Text, WebPhoto-Test, LFW-Test) evaluated by 20 participants (480 votes total). PixVOSR is preferred in <strong>57.50%</strong> of cases (95% CI: 45.8%&ndash;67.9%), more than doubling the runner-up PiSA-SR (23.75%).</em></p>
+<p align="center"><em>Blind user study across 24 real-world test images (RealSR, ScreenSR, Real-Text, WebPhoto-Test, LFW-Test) evaluated by 20 participants (480 votes total). PixVOSR is preferred in <strong>57.50%</strong> of cases (95% CI 45.8% to 67.9%), more than doubling the runner-up PiSA-SR (23.75%).</em></p>
 
 ---
 
