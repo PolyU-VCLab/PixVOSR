@@ -83,24 +83,7 @@ Many diffusion-based image super-resolution (SR) methods adapt pretrained text-t
    - **LQ Structural Condition**: The resized LQ RGB image is concatenated with the noisy RGB diffusion state and patchified directly into DiT tokens, preserving exact spatial layout, colors, and fine boundaries.
    - **Visual Semantic Condition**: A frozen **DINOv2-Large** vision encoder extracts dense spatial semantic tokens from the LQ image and injects them into DiT blocks via cross-attention.
 3. **Clean-Image (*x*<sub>0</sub>) Prediction**: Under linear flow matching with velocity-space supervision, predicting clean RGB images directly outperforms velocity prediction in pixel space by keeping the network focused on structured natural images rather than high-frequency noise.
-4. **Teacher-Free One-Step Perceptual &amp; Adversarial Fine-Tuning**: Starting from multi-step flow-matching pretraining (`191.93T` training pixels — matching VOSR2.0 and ~2.8&times;&ndash;3.4&times; lower than T2I-based SR methods), PixVOSR directly fine-tunes a one-step generator (`t = 1`, no CFG, no distillation teacher) using RGB reconstruction, LPIPS, and multi-scale adversarial supervision on frozen **DINOv3-ConvNeXt** features.
-5. **Fastest Inference with Top-Two Quality**: At `512×512` resolution (A800, BF16, batch size 1), PixVOSR runs in **69.45 ms** (`4002.04 GFLOPs`, `3.27 GiB` peak memory) — **29.2% faster** than latent VOSR/VOSR2.0 (`98.16 ms`), **16.5% faster** than PiSA-SR (`83.19 ms`), and **44&times;&ndash;123&times; faster** than multi-step T2I methods.
-
----
-
-<a id="insights"></a>
-## &#x1F52C; Pixel vs. Latent Design Insights
-
-<p align="center">
-  <img src="assets/scaling_analysis.png" alt="Model and patch scaling in latent vs. pixel SR" width="92%">
-</p>
-<p align="center"><em>Controlled comparison of latent (Qwen-VAE) vs. pixel SR across model scales (S 0.5B / L 1.4B / XL 3.2B) and patch sizes. Latent compression only wins at the smallest token budget (64 tokens), whereas pixel-space restoration achieves lower LPIPS at matched FLOPs once capacity or token count increases.</em></p>
-
-Our systematic study comparing pixel-space and latent-space SR across prediction targets, model scales, patch sizes, and five degradation levels (`D1–D5`) reveals three practical design rules:
-
-- **Prediction target**: Clean-image (*x*<sub>0</sub>) prediction is essential for pixel diffusion, whereas velocity prediction remains preferable in compact VAE latent space.
-- **Compute &amp; patch scaling**: A pretrained VAE helps only under very tight token budgets (`S, 64 tokens`). At matched per-step FLOPs with larger capacity or finer tokens (`L 1.4B, p = 16`), pixel-space DiT surpasses latent diffusion without paying VAE encode/decode costs.
-- **Degradation regimes &amp; one-step fine-tuning**: Direct pixel modeling naturally preserves fine details under mild-to-moderate degradations (`D1–D3`), while scaling to 1.4B parameters and applying teacher-free perceptual + adversarial fine-tuning delivers crisp perceptual sharpness even under severe degradations (`D4–D5`).
+4. **Fastest Inference with Top-Two Quality**: At `512×512` resolution (A800, BF16, batch size 1), PixVOSR runs in **69.45 ms** (`4002.04 GFLOPs`, `3.27 GiB` peak memory) — **29.2% faster** than latent VOSR/VOSR2.0 (`98.16 ms`), **16.5% faster** than PiSA-SR (`83.19 ms`), and **44&times;&ndash;123&times; faster** than multi-step T2I methods.
 
 ---
 
