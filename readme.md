@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-  <img src="assets/logo_A_coral.png" alt="PixVOSR" width="360">
+  <img src="assets/pixvosr-logo.png" alt="PixVOSR" width="360">
 </p>
 
 <h3>Vision-Only Pixel Diffusion for Image Super-Resolution</h3>
@@ -194,7 +194,7 @@ If you find PixVOSR, VOSR, PixRestore, or VOVR helpful for your research, please
 % Placeholder BibTeX — will be updated with arXiv / journal publication details upon release.
 @article{sun2026pixvosr,
   title   = {PixVOSR: Vision-Only Pixel Diffusion for Image Super-Resolution},
-  author  = {Sun, Lingchen and Wu, Rongyuan and Zhang, Zhengqiang and Zhao, Jixin and Sun, Yujing and Liu, Shuaizheng and Zhang, Lei},
+  author  = {Sun, Lingchen and Wu, Rongyuan and Zhang, Zhengqiang and Zhao, Jixin and Sun, Yujing and Kong, Xiangtao and Liu, Shuaizheng and Zhang, Lei},
   journal = {arXiv preprint},
   year    = {2026}
 }
