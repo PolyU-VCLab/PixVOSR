@@ -1,6 +1,10 @@
 <div align="center">
 
-# PixVOSR: Vision-Only Pixel Diffusion for Image Super-Resolution
+<p align="center">
+  <img src="assets/logo_A_coral.png" alt="PixVOSR" width="360">
+</p>
+
+<h3>Vision-Only Pixel Diffusion for Image Super-Resolution</h3>
 
 <p align="center"><i>VAE-free, vision-only pixel diffusion for fast and faithful one-step image super-resolution.</i></p>
 
