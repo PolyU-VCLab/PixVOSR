@@ -9,7 +9,7 @@
 <p align="center"><i>VAE-free, vision-only pixel diffusion for fast and faithful one-step image super-resolution.</i></p>
 
 <p align="center">
-  <a href="#release-plan"><img src="https://img.shields.io/badge/Paper-arXiv%20(Coming%20Soon)-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="Paper"></a>
+  <a href="#release-plan"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="#release-plan"><img src="https://img.shields.io/badge/Code%20%26%20Weights-Coming%20Soon-147C74?style=flat-square&logo=github&logoColor=white" alt="Code and Weights"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-Academic%20Only-475569?style=flat-square" alt="License"></a>
 </p>
